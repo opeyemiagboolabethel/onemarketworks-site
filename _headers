@@ -1,2 +1,4 @@
 /p/*
   X-Robots-Tag: noindex, nofollow
+/work/*
+  X-Robots-Tag: noindex

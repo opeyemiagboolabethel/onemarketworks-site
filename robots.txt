@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /p/
+Disallow: /work/
+
+Sitemap: https://onemarketworks.com/sitemap.xml
