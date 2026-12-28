@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in! | Sell Like Mad with AI</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<style>
+@font-face{font-family:Poppins;src:url(/assets/fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:Poppins;src:url(/assets/fonts/Poppins-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:#0B6E4F;color:#fff;min-height:100vh;display:grid;place-items:center;padding:24px;line-height:1.6}
+.c{max-width:560px;background:#fff;color:#12372A;border-radius:24px;padding:34px;text-align:center}
+img{height:42px;margin-bottom:18px}
+h1{font-size:34px;line-height:1.15}
+p{color:#4b6359;margin:12px 0}
+.when{background:#FFF8E6;border-radius:16px;padding:14px;margin:18px 0;font-weight:700}
+a.btn{display:block;margin-top:12px;padding:14px;border-radius:14px;text-decoration:none;font-weight:700}
+.gold{background:#F2A900;color:#12372A}.green{background:#0B6E4F;color:#fff}
+small{display:block;margin-top:16px;color:#4b6359}
+</style>
+</head>
+<body>
+<div class="c">
+  <img src="/assets/logo-light.svg" alt="ONE Market Works">
+  <h1>You're in<span id="n"></span>! 🎉</h1>
+  <p>Your seat for <b>Sell Like Mad with AI</b> is saved. Check your email for the confirmation. If it isn't in your inbox, look in Promotions or Spam and move it to your inbox so you don't miss the link.</p>
+  <div class="when">Thursday, 14 January 2027 · 7:00pm (Lagos time)</div>
+  <a class="btn gold" id="cal" target="_blank" rel="noopener">Add it to my Google Calendar</a>
+  <a class="btn green" href="https://wa.me/2349115640949?text=Hi%2C%20I%20just%20registered%20for%20Sell%20Like%20Mad%20with%20AI.%20Please%20send%20me%20the%20reminder%20here." target="_blank" rel="noopener">Get the reminder on WhatsApp</a>
+  <small>Know another business owner who needs more sales? Send them <b>onemarketworks.com/webinar</b></small>
+</div>
+<script>
+const n=new URLSearchParams(location.search).get('n');if(n)document.getElementById('n').textContent=', '+n.slice(0,30);
+const q=new URLSearchParams({action:'TEMPLATE',text:'Sell Like Mad with AI (free live training)',dates:'20270114T180000Z/20270114T193000Z',details:'Free live training by ONE Market Works. Your private link is in your email.',location:'Online'});
+document.getElementById('cal').href='https://calendar.google.com/calendar/render?'+q;
+</script>
+</body>
+</html>
