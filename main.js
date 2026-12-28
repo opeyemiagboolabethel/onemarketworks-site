@@ -134,6 +134,6 @@ if (ring) {
 $("#leadForm").addEventListener("submit", e => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
-  const msg = `Hello ONE Market Works, I'd like a free website preview.\n\nName: ${f.name}\nBusiness: ${f.business}\nWhat we do: ${f.type}\nPhone/WhatsApp: ${f.phone}\nLocation: ${f.area || "-"}`;
-  window.open(WHATSAPP ? waLink(msg) : mailLink(`Free website preview: ${f.business}`, msg), "_blank");
+  const msg = `Hello ONE Market Works, I'd like a free automation audit.\n\nName: ${f.name}\nBusiness: ${f.business}\nWhat we do: ${f.type}\nWhat takes most of our time: ${f.area || "-"}\nPhone/WhatsApp: ${f.phone}`;
+  window.open(WHATSAPP ? waLink(msg) : mailLink(`Free automation audit: ${f.business}`, msg), "_blank");
 });
