@@ -1,7 +1,7 @@
 // One-time helper: creates the custom contact fields in Brevo. Safe to run twice.
 // Remove this file after it has run.
 const NAMES = ["BUSINESS_NAME", "BUSINESS_TYPE", "ROLE", "INSTAGRAM", "IG_FOLLOWERS", "MONTHLY_SALES",
-  "FIND_CUSTOMERS", "HAS_WEBSITE", "CHALLENGE", "WHATSAPP", "SOURCE", "QUALIFIED"];
+  "FIND_CUSTOMERS", "HAS_WEBSITE", "CHALLENGE", "WA_NUMBER", "SOURCE", "QUALIFIED"];
 
 export async function onRequestGet({ request, env }) {
   if (new URL(request.url).searchParams.get("go") !== "omw-setup-2812") return new Response("Not found", { status: 404 });

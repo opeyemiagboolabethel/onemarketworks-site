@@ -11,7 +11,7 @@ const FIELDS = {
   find_customers: "FIND_CUSTOMERS",
   has_website: "HAS_WEBSITE",
   challenge: "CHALLENGE",
-  whatsapp: "WHATSAPP",
+  whatsapp: "WA_NUMBER",
 };
 
 const clean = (v, max = 300) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
