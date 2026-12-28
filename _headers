@@ -2,3 +2,7 @@
   X-Robots-Tag: noindex, nofollow
 /work/*
   X-Robots-Tag: noindex
+
+/email-templates/*
+  X-Robots-Tag: noindex
+  Access-Control-Allow-Origin: *

@@ -4,3 +4,4 @@ Disallow: /p/
 Disallow: /work/
 
 Sitemap: https://onemarketworks.com/sitemap.xml
+Disallow: /email-templates/
