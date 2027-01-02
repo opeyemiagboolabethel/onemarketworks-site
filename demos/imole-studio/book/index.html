@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a Session · Imọlẹ Studio Lagos</title><meta name="description" content="Check availability, pick a date and time, and pay your deposit online.">
+<link rel="stylesheet" href="/demos/imole-studio/assets/site.css"></head><body data-page="book">
+<section class="phead" style="padding:0 0 70px"><img src="/demos/imole-studio/img/s-studio-wide.jpg" alt=""><div class="wrap"><div class="eyebrow">Booking · live availability</div><h1 class="reveal-words" style="margin-top:14px">Lock your <em class="serif" style="color:var(--gold2);font-weight:500">date.</em></h1></div></section>
+<section style="padding-top:70px"><div class="wrap bk">
+<div class="panel"><div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+<div class="eyebrow" style="margin-bottom:10px">1 · Choose your session</div><select class="f" id="pkg"></select>
+<div class="eyebrow" style="margin:22px 0 14px">2 · Pick a date</div>
+<div class="cal-h"><button id="prev" aria-label="Previous month">‹</button><b id="mon" class="serif" style="font-size:26px"></b><button id="next" aria-label="Next month">›</button></div>
+<div class="cal" id="cal"></div><div class="legend"><span>● Available</span><span style="color:#e39b4a">● Almost full</span><span style="text-decoration:line-through">Booked</span></div>
+<div class="eyebrow" style="margin:26px 0 6px">3 · Pick a time</div><div class="slots" id="slots"></div></div>
+<div class="panel"><div class="eyebrow" style="margin-bottom:16px">Your details</div>
+<input class="f" id="nm" placeholder="Full name"><input class="f" id="ph" placeholder="Phone (WhatsApp)" inputmode="tel"><input class="f" id="em" placeholder="Email" type="email">
+<textarea class="f" rows="3" placeholder="Tell us about the day (venue, guests, vibe)"></textarea>
+<div id="sum" style="margin:10px 0 24px;font-size:14px"></div>
+<button class="btn btn-gold" id="payBtn" style="width:100%;justify-content:center">Pay deposit &amp; lock my date</button>
+<p style="font-size:12px;color:var(--muted);margin-top:14px;text-align:center">Secure card, transfer or USSD. Instant confirmation by email and WhatsApp.</p></div>
+</div></section>
+<div class="mod" id="mod"><div class="pay">
+<div class="top"><b>Imọlẹ Studio · Secure checkout</b><button class="closeMod" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer">×</button></div>
+<div class="body" id="payBody"><div style="font-size:12px;color:#777">Paying as <span id="payEm"></span></div>
+<div style="font-size:32px;font-weight:800;margin:6px 0 18px" id="payAmt"></div>
+<div class="m"><button class="on" data-m="card">Card</button><button data-m="trf">Transfer</button><button data-m="ussd">USSD</button></div>
+<div id="cardF"><input placeholder="Card number (demo — do not enter real details)" disabled><div style="display:flex;gap:8px"><input placeholder="MM/YY" disabled><input placeholder="CVV" disabled></div></div>
+<div id="trfF" style="display:none;background:#f4f4f4;padding:14px;border-radius:8px;margin-bottom:10px">Transfer to a one-time account number shown here, confirmed automatically in seconds.</div>
+<button class="go" id="payGo">Pay</button><div class="note">🔒 DEMO CHECKOUT · no money moves. On the live site this is Paystack or Flutterwave.</div></div>
+<div class="ok" id="payDone" style="display:none"><div class="tick">✓</div><h3 style="font-family:var(--serif);font-size:32px">Your date is locked.</h3>
+<p style="margin:10px 0;color:#555"><span id="okWhen"></span></p><p style="font-size:13px;color:#777">Reference <b id="okRef"></b> · receipt sent to email and WhatsApp</p>
+<button class="go closeMod" style="margin-top:20px">Done</button></div></div></div><script src="/demos/imole-studio/assets/site.js"></script>
+</body></html>

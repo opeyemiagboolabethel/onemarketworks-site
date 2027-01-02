@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner dashboard · Imọlẹ Studio</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/demos/imole-studio/assets/site.css"></head><body data-page="owner">
+<section style="padding-top:130px"><div class="wrap own">
+<div class="eyebrow">Owner dashboard · demo</div><h2 style="margin:14px 0 10px">Good morning, Tolu.</h2>
+<p class="lead" style="margin-bottom:36px">This is the private page only the studio owner sees. Change a price here and the website updates instantly. No code, no waiting on a developer.</p>
+<div class="kpis"><div><small>BOOKINGS (DEMO)</small><b id="kb">0</b></div><div><small>DEPOSITS RECEIVED</small><b id="kd">₦0</b></div><div><small>NEW ENQUIRIES</small><b id="ke">0</b></div><div><small>WEBSITE VISITS · 7 DAYS</small><b>1,284</b></div></div>
+
+<div class="panel" style="margin-bottom:24px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px"><h3 style="font-size:32px">Edit package prices</h3><div style="display:flex;gap:8px"><button class="btn btn-ghost" id="reset" style="padding:10px 18px">Reset</button><button class="btn btn-gold" id="save" style="padding:10px 18px">Save &amp; publish</button></div></div>
+<table><thead><tr><th>Category</th><th>Package</th><th>Price (₦)</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+
+<div class="panel" style="margin-bottom:24px"><h3 style="font-size:32px;margin-bottom:10px">Latest bookings</h3><table><thead><tr><th>Ref</th><th>Client</th><th>Session</th><th>Date</th><th>Deposit</th></tr></thead><tbody id="bks"></tbody></table></div>
+<div class="panel"><h3 style="font-size:32px;margin-bottom:10px">Enquiries</h3><table><thead><tr><th>Name</th><th>Type</th><th>Message</th></tr></thead><tbody id="enq"></tbody></table></div>
+</div></section>
+<script src="/demos/imole-studio/assets/site.js"></script>
+<script>
+(function(){const {store,naira,prices,DEFAULT_PRICES,toast}=IMOLE;const $=s=>document.querySelector(s);
+let P=JSON.parse(JSON.stringify(prices()));
+const draw=()=>{$('#rows').innerHTML=Object.entries(P).map(([t,a])=>a.map((x,i)=>`<tr><td style="text-transform:capitalize">${t}</td><td>${x.n}</td><td><input type="number" step="5000" value="${x.p}" data-t="${t}" data-i="${i}"></td><td>${x.best?'<span class="pill">Most booked</span>':''}</td></tr>`).join('')).join('');
+ document.querySelectorAll('#rows input').forEach(inp=>inp.oninput=()=>{P[inp.dataset.t][inp.dataset.i].p=+inp.value||0})};
+draw();
+$('#save').onclick=()=>{store.set('prices',P);toast('Saved. Prices are live on the Packages page.')};
+$('#reset').onclick=()=>{P=JSON.parse(JSON.stringify(DEFAULT_PRICES));store.set('prices',P);draw();toast('Prices reset')};
+const demo=[{ref:'IML-7QK2A',name:'Adaeze O.',pkg:'weddings:Signature',date:+new Date(2027,2,13),slot:'11:00',dep:375000},{ref:'IML-3MX9P',name:'Kemi A.',pkg:'portraits:Family Legacy',date:+new Date(2027,0,17),slot:'15:00',dep:78000}];
+const b=store.get('bookings',[]).concat(demo);
+$('#bks').innerHTML=b.map(x=>`<tr><td>${x.ref}</td><td>${x.name}</td><td>${x.pkg.split(':')[1]}</td><td>${new Date(x.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} · ${x.slot}</td><td>${naira(x.dep)}</td></tr>`).join('');
+$('#kb').textContent=b.length;$('#kd').textContent=naira(b.reduce((a,x)=>a+x.dep,0));
+const e=store.get('enquiries',[]).concat([{n:'Tunde B.',t:'Brand / corporate',m:'Team headshots for 14 staff in February'}]);
+$('#ke').textContent=e.length;$('#enq').innerHTML=e.map(x=>`<tr><td>${x.n}</td><td>${x.t}</td><td>${x.m}</td></tr>`).join('');
+})();
+</script>
+</body></html>
