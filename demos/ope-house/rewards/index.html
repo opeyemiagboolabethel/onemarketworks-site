@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ọpẹ Rewards & Gift Cards · Lagos</title><meta name="description" content="Earn points on every order and send digital gift cards on WhatsApp."><meta name="theme-color" content="#121010">
+<link rel="manifest" href="/demos/ope-house/manifest.webmanifest"><link rel="icon" href="/demos/ope-house/icon.svg">
+<link rel="stylesheet" href="/demos/ope-house/assets/app.css"></head><body data-page="rewards">
+<section class="ph"><img class="bg" src="/demos/ope-house/img/cheers.jpg" alt=""><div class="wrap"><div class="kick">Ọpẹ Rewards &amp; gift cards</div><h1 class="split" style="margin-top:14px">Thank you, <em class="t">in points.</em></h1></div></section>
+<section style="padding-top:60px"><div class="wrap loy">
+<div><div class="lcard" id="lc"><div style="display:flex;justify-content:space-between;position:relative"><b style="font-family:var(--serif);font-size:22px">Ọpẹ Rewards</b><span id="tier" style="font-weight:800;font-size:12px;letter-spacing:.18em">EMBER</span></div><div style="position:relative"><div class="pts" id="pts">0</div><small>points · <span id="nm">Enter your number</span></small></div></div>
+ <div class="panel" style="margin-top:18px"><span class="lbl" style="margin-top:0">Check your points</span><div style="display:flex;gap:8px"><input class="f" id="ph" placeholder="Your phone number" inputmode="tel"><button class="btn btn-t" id="chk" style="height:47px;padding:0 20px">Check</button></div>
+ <div class="bar"><i id="prog" style="width:0"></i></div><small id="nx" style="color:var(--muted);display:block;margin-top:8px">1 point for every ₦1,000 you spend, online or in person.</small>
+ <div id="perks" style="margin-top:18px"></div></div></div>
+<div class="panel"><span class="lbl" style="margin-top:0">Send a gift card</span>
+ <div class="gc" id="gc"><div style="display:flex;justify-content:space-between"><b style="font-family:var(--serif);font-size:22px">Ọpẹ House</b><span style="font-weight:800;letter-spacing:.2em;font-size:12px">GIFT</span></div><div><div style="font-family:var(--serif);font-size:50px" id="ga">₦25,000</div><small id="gt">For someone special</small><p id="gm" style="font-style:italic;margin-top:6px;font-size:14px;opacity:.9">Dinner’s on me.</p></div></div>
+ <span class="lbl">Amount</span><div class="pills" id="amt"><button>₦15,000</button><button class="on">₦25,000</button><button>₦50,000</button><button>₦100,000</button></div>
+ <span class="lbl">Design</span><div class="pills" id="des"><button class="on">Palm</button><button>Gold</button><button>Sunset</button></div>
+ <input class="f" id="to" placeholder="Recipient’s name"><input class="f" id="msg" placeholder="Your message" maxlength="80"><input class="f" id="tp" placeholder="Recipient’s WhatsApp number" inputmode="tel">
+ <button class="btn btn-t" id="buy" style="width:100%">Buy &amp; send gift card</button></div>
+</div></section>
+<script src="/demos/ope-house/assets/app.js"></script>
+<script>
+const {$,$$,N,S}=OPE;const TIERS=[['EMBER',0],['FLAME',150],['FIRE',400]];
+function show(p,name){const pts=S.get('loyalty',{})[p]||0;$('#pts').textContent=pts.toLocaleString();$('#nm').textContent=name||p;let t=TIERS.filter(x=>pts>=x[1]).pop(),n=TIERS.find(x=>x[1]>pts);$('#tier').textContent=t[0];
+ $('#prog').style.width=(n?Math.min(100,(pts-t[1])/(n[1]-t[1])*100):100)+'%';$('#nx').textContent=n?`${n[1]-pts} points to ${n[0]} tier`:'Top tier. Thank you!';
+ $('#perks').innerHTML=[['Free Chapman',40],['Free Small Chops Platter',160],['Chef’s Table seat',450]].map(r=>`<div class="tier"><div><b>${r[0]}</b><small>${r[1]} points</small></div><button class="btn ${pts>=r[1]?'btn-t':'btn-o'}" style="padding:9px 16px" ${pts>=r[1]?'':'disabled'} data-r="${r[1]}">${pts>=r[1]?'Redeem':'Locked'}</button></div>`).join('');
+ $$('[data-r]:not(:disabled)').forEach(b=>b.onclick=()=>{const l=S.get('loyalty',{});l[p]-= +b.dataset.r;S.set('loyalty',l);OPE.toast('Redeemed! Show code OPE-'+Math.random().toString(36).slice(2,6).toUpperCase()+' to your waiter');show(p,name)})}
+$('#chk').onclick=()=>{const p=$('#ph').value.trim();if(p.replace(/\D/g,'').length<10)return OPE.toast('Enter a valid phone number');const l=S.get('loyalty',{});if(l[p]===undefined){l[p]=120;S.set('loyalty',l)}show(p)};
+const me=S.get('me',{});if(me.p){$('#ph').value=me.p;const l=S.get('loyalty',{});if(l[me.p]!==undefined)show(me.p,me.n)}
+let amt=25000;const D=['','t2','t3'];
+$$('#amt button').forEach(b=>b.onclick=()=>{amt=+b.textContent.replace(/\D/g,'');$$('#amt button').forEach(x=>x.classList.toggle('on',x===b));$('#ga').textContent=N(amt)});
+$$('#des button').forEach((b,i)=>b.onclick=()=>{$$('#des button').forEach(x=>x.classList.toggle('on',x===b));$('#gc').className='gc '+D[i]});
+$('#to').oninput=e=>$('#gt').textContent=e.target.value?'For '+e.target.value:'For someone special';$('#msg').oninput=e=>$('#gm').textContent=e.target.value||'Dinner’s on me.';
+$('#buy').onclick=()=>{if(!$('#to').value.trim()||$('#tp').value.replace(/\D/g,'').length<10)return OPE.toast('Add the recipient’s name and number');
+ OPE.pay({title:'Gift card for '+$('#to').value,amount:amt,onDone:ref=>`<div class="tick">🎁</div><h3 style="font-family:var(--serif);font-size:28px;color:#111">Gift sent!</h3><p style="color:#555;margin:8px 0">${$('#to').value} gets a ${N(amt)} card on WhatsApp now.</p><p style="font-size:13px;color:#777">Code ${ref}-GIFT</p>`})};
+const lc=$('#lc');lc.onmousemove=e=>{const r=lc.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lc.style.transform=`perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`};lc.onmouseleave=()=>lc.style.transform='';
+</script>
+</body></html>

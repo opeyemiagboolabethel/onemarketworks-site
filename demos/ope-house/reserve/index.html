@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserve a Table · Ọpẹ House Lagos</title><meta name="description" content="Pick your branch, time and exact table on our live floor plan."><meta name="theme-color" content="#121010">
+<link rel="manifest" href="/demos/ope-house/manifest.webmanifest"><link rel="icon" href="/demos/ope-house/icon.svg">
+<link rel="stylesheet" href="/demos/ope-house/assets/app.css"></head><body data-page="reserve">
+<section class="ph"><img class="bg" src="/demos/ope-house/img/round-table.jpg" alt=""><div class="wrap"><div class="kick">Reservations · live availability</div><h1 class="split" style="margin-top:14px">Choose your <em class="t">seat.</em></h1></div></section>
+<section style="padding-top:60px"><div class="wrap rgrid">
+<div class="panel">
+ <span class="lbl" style="margin-top:0">Branch</span><div class="seg2" id="br" style="margin:0"><button class="on">Victoria Island</button><button>Lekki</button></div>
+ <span class="lbl">Date</span><div class="days" id="days"></div>
+ <span class="lbl">Time</span><div class="times" id="times"></div>
+ <span class="lbl">Party size</span><div class="step"><button id="m">−</button><b id="sz">2</b><button id="p">+</button><small style="color:var(--muted)" id="szn">guests</small></div>
+ <span class="lbl">Occasion</span><div class="pills" id="occ"><button class="on">Just dinner</button><button>Birthday 🎂</button><button>Anniversary</button><button>Business</button></div>
+ <input class="f" id="note" placeholder="Anything we should know? (allergies, a surprise…)">
+</div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><span class="lbl" style="margin:0">Pick your table</span><small style="color:var(--muted)" id="fhint">Tap a free table that fits your party</small></div>
+ <svg class="floor" id="floor" viewBox="0 0 560 420" style="margin-top:12px"></svg>
+ <div class="legend"><span><i style="background:#2c2622;border:1px solid #4a3f37"></i>Free</span><span><i style="background:#d4693a"></i>Your table</span><span><i style="background:#1f1c1a"></i>Booked</span></div>
+ <div id="rsum" style="margin:18px 0;font-size:14px"></div><button class="btn btn-t" id="go" style="width:100%">Confirm reservation</button>
+</div></div></section>
+<script src="/demos/ope-house/assets/app.js"></script>
+<script>
+const {$,$$,N,S}=OPE;const qs=new URLSearchParams(location.search);let size=Math.min(12,Math.max(1,+qs.get('size')||2)),br=0,di=0,tm=null,tb=null,occ='Just dinner';
+const TABLES=[[70,70,'c',2,'W1'],[170,70,'c',2,'W2'],[270,70,'c',4,'W3'],[370,70,'c',4,'W4'],[480,80,'c',6,'W5'],[80,200,'r',4,'M1'],[200,200,'r',4,'M2'],[320,200,'r',6,'M3'],[450,215,'r',8,'M4'],[90,330,'r',2,'B1'],[190,330,'r',2,'B2'],[300,340,'r',10,'VIP'],[460,340,'c',4,'T1']];
+const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
+$('#days').innerHTML=days.map((d,i)=>`<button class="${i===0?'on':''}"><small>${i===0?'TODAY':d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase()}</small><b>${d.getDate()}</b></button>`).join('');
+const seed=()=>days[di].getDate()*3+br*7+(tm?parseInt(tm):0);
+const booked=i=>((seed()+i*5)%7)<2;
+function times(){const T=['12:00','13:30','15:00','17:30','18:30','19:30','20:30','21:30'];const h=new Date().getHours();$('#times').innerHTML=T.map((t,i)=>`<button ${(di===0&&parseInt(t)<=h)||((days[di].getDate()+i+br)%5===0)?'disabled':''} class="${t===tm?'on':''}">${t}</button>`).join('');$$('#times button:not(:disabled)').forEach(b=>b.onclick=()=>{tm=b.textContent;tb=null;times();floor();sum()})}
+function floor(){const f=$('#floor');f.innerHTML=`<rect x="8" y="8" width="544" height="404" rx="14" fill="none" stroke="#2f2925" stroke-dasharray="6 6"/><text class="zone" x="24" y="30">WINDOW · GARDEN VIEW</text><text class="zone" x="24" y="160">MAIN ROOM</text><text class="zone" x="24" y="292">BAR SIDE</text><text class="zone" x="424" y="292">TERRACE</text><rect x="120" y="392" width="140" height="10" rx="5" fill="#3a2e26"/><text class="zone" x="150" y="388">BAR</text>`+
+ TABLES.map((t,i)=>{const bk=booked(i),sm=t[3]<size,s=tb===i;const w=t[3]>=8?110:t[3]>=6?84:60;const cls='tb'+(bk?' bk':sm?' small':'')+(s?' sel':'');
+ const shape=t[2]==='c'?`<circle cx="${t[0]}" cy="${t[1]}" r="${t[3]>=6?34:t[3]>=4?28:22}"/>`:`<rect x="${t[0]-w/2}" y="${t[1]-24}" width="${w}" height="48" rx="10"/>`;
+ return `<g class="${cls}" data-i="${i}">${shape}<text x="${t[0]}" y="${t[1]-2}" text-anchor="middle">${t[4]}</text><text x="${t[0]}" y="${t[1]+13}" text-anchor="middle" style="font-size:10px;font-weight:500;opacity:.7">${bk?'booked':t[3]+' seats'}</text></g>`}).join('');
+ $$('.tb').forEach(g=>g.onclick=()=>{const i=+g.dataset.i,t=TABLES[i];if(!tm)return OPE.toast('Pick a time first');if(booked(i))return OPE.toast('That table is taken at '+tm);if(t[3]<size)return OPE.toast(`${t[4]} seats ${t[3]}. Your party is ${size}.`);tb=i;floor();sum()})}
+const dep=()=>size>=6?size*5000:0;
+function sum(){$('#rsum').innerHTML=`<div class="sumln"><span>When</span><b>${days[di].toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}${tm?' · '+tm:''}</b></div><div class="sumln"><span>Where</span><b>${['Victoria Island','Lekki'][br]}${tb!==null?' · Table '+TABLES[tb][4]:''}</b></div><div class="sumln"><span>Guests</span><b>${size} · ${occ}</b></div>${dep()?`<div class="sumln"><span>Deposit (taken off your bill)</span><b style="color:var(--terra2)">${N(dep())}</b></div>`:'<div class="sumln"><span>Deposit</span><b>None for under 6 guests</b></div>'}`;$('#go').textContent=dep()?'Pay deposit & confirm':'Confirm reservation'}
+$$('#days button').forEach((b,i)=>b.onclick=()=>{di=i;tm=null;tb=null;$$('#days button').forEach(x=>x.classList.toggle('on',x===b));times();floor();sum()});
+$$('#br button').forEach((b,i)=>b.onclick=()=>{br=i;tb=null;$$('#br button').forEach(x=>x.classList.toggle('on',x===b));times();floor();sum()});
+$$('#occ button').forEach(b=>b.onclick=()=>{occ=b.textContent;$$('#occ button').forEach(x=>x.classList.toggle('on',x===b));sum()});
+const setSz=v=>{size=Math.max(1,Math.min(12,v));$('#sz').textContent=size;if(tb!==null&&TABLES[tb][3]<size)tb=null;floor();sum()};$('#m').onclick=()=>setSz(size-1);$('#p').onclick=()=>setSz(size+1);
+times();setSz(size);
+function ics(r){const d=new Date(days[di]);const [h,m]=tm.split(':');d.setHours(+h,+m);const e=new Date(d.getTime()+2*36e5);const f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ const s=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:${r}@opehouse\nDTSTAMP:${f(new Date())}\nDTSTART:${f(d)}\nDTEND:${f(e)}\nSUMMARY:Dinner at Ọpẹ House (${['Victoria Island','Lekki'][br]})\nDESCRIPTION:Table ${TABLES[tb][4]} for ${size}. Ref ${r}\nEND:VEVENT\nEND:VCALENDAR`;return URL.createObjectURL(new Blob([s],{type:'text/calendar'}))}
+$('#go').onclick=()=>{if(!tm)return OPE.toast('Pick a time');if(tb===null)return OPE.toast('Tap a table on the floor plan');
+ const done=(ref,me)=>{const L=S.get('res',[]);L.unshift({ref,name:me.n||S.get('me',{}).n||'Guest',size,when:days[di].toDateString()+' '+tm,table:TABLES[tb][4],br:['VI','Lekki'][br],occ,at:Date.now()});S.set('res',L);
+  return `<div class="tick">✓</div><h3 style="font-family:var(--serif);font-size:30px;color:#111">See you soon!</h3><p style="color:#555;margin:8px 0">Table <b>${TABLES[tb][4]}</b> · ${size} guests · ${tm}<br>${days[di].toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</p><p style="font-size:13px;color:#777">Ref ${ref} · reminder goes to WhatsApp 3 hours before</p><a class="go" style="display:block;margin-top:14px;text-decoration:none;background:#d4693a" download="ope-house-reservation.ics" href="${ics(ref)}">📅 Add to calendar</a>`};
+ if(dep())OPE.pay({title:`Deposit · table ${TABLES[tb][4]} for ${size}`,amount:dep(),onDone:done});
+ else{const m=document.createElement('div');m.className='mod on';m.innerHTML=`<div class="pay"><div class="top"><b>Confirm your table</b><button class="x" style="color:#fff;font-size:24px">×</button></div><div class="pb"><input id="rn" placeholder="Full name" value="${S.get('me',{}).n||''}"><input id="rp" placeholder="Phone (WhatsApp)" value="${S.get('me',{}).p||''}"><button class="go">Confirm</button></div></div>`;document.body.append(m);$('.x',m).onclick=()=>m.remove();
+  $('.go',m).onclick=()=>{const me={n:$('#rn').value.trim(),p:$('#rp').value.trim()};if(!me.n||me.p.replace(/\D/g,'').length<10)return OPE.toast('Add your name and phone');S.set('me',me);const ref='OPE-'+Math.random().toString(36).slice(2,7).toUpperCase();$('.pb',m).outerHTML=`<div class="okk">${done(ref,me)}<button class="go" style="margin-top:12px">Done</button></div>`;$('.okk .go:last-child',m).onclick=()=>m.remove()}}};
+</script>
+</body></html>

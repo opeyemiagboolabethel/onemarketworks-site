@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order Online · Ọpẹ House Lagos</title><meta name="description" content="Order jollof, grills, soups and small chops online for delivery across Lagos."><meta name="theme-color" content="#121010">
+<link rel="manifest" href="/demos/ope-house/manifest.webmanifest"><link rel="icon" href="/demos/ope-house/icon.svg">
+<link rel="stylesheet" href="/demos/ope-house/assets/app.css"></head><body data-page="menu">
+<section class="ph"><img class="bg" src="/demos/ope-house/img/dim-rest.jpg" alt=""><div class="wrap"><div class="kick">Order online · delivery or pickup</div><h1 class="split" style="margin-top:14px">The <em class="t">menu.</em></h1></div></section>
+<div class="mbar"><div class="wrap"><div class="cats" id="cats"></div><input class="search" id="q" placeholder="Search jollof, fish, spicy…" aria-label="Search menu"></div></div>
+<section style="padding-top:10px"><div class="wrap" id="mlist"></div></section>
+<script src="/demos/ope-house/assets/app.js"></script>
+<script>
+const {$,$$,menu}=OPE;const cats=[...new Set(menu().map(m=>m.cat))];let cur='All';
+$('#cats').innerHTML=['All','🔥 Spicy','Sharing',...cats].map(c=>`<button class="chip ${c==='All'?'on':''}">${c}</button>`).join('');
+function draw(){const q=$('#q').value.toLowerCase().trim();let L=menu().filter(m=>!q||(m.n+' '+m.k+' '+m.d).toLowerCase().includes(q));
+ if(cur==='🔥 Spicy'||cur==='Sharing')L=L.filter(m=>m.t.includes(cur));else if(cur!=='All')L=L.filter(m=>m.cat===cur);
+ const g=[...new Set(L.map(m=>m.cat))];$('#mlist').innerHTML=L.length?g.map(c=>`<h2 class="cath">${c}</h2><div class="mgrid">${L.filter(m=>m.cat===c).map(OPE.card).join('')}</div>`).join(''):'<p style="padding:80px 0;text-align:center;color:var(--muted)">Nothing matches that. Try “jollof” or ask Ọpẹ, our concierge.</p>';OPE.reveal()}
+$$('#cats .chip').forEach(b=>b.onclick=()=>{cur=b.textContent;$$('#cats .chip').forEach(x=>x.classList.toggle('on',x===b));draw()});$('#q').oninput=draw;draw();
+</script>
+</body></html>

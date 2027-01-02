@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Events & Tickets · Ọpẹ House Lagos</title><meta name="description" content="Live highlife and jazz, Sunday brunch and a 7-course chef’s table. Buy tickets online."><meta name="theme-color" content="#121010">
+<link rel="manifest" href="/demos/ope-house/manifest.webmanifest"><link rel="icon" href="/demos/ope-house/icon.svg">
+<link rel="stylesheet" href="/demos/ope-house/assets/app.css"></head><body data-page="events">
+<section class="ph"><img class="bg" src="/demos/ope-house/img/band-night.jpg" alt=""><div class="wrap"><div class="kick">Events &amp; tickets</div><h1 class="split" style="margin-top:14px">Nights to <em class="t">remember.</em></h1></div></section><section style="padding-top:60px"><div class="wrap evl" id="evl"></div></section>
+<script src="/demos/ope-house/assets/app.js"></script>
+<script>
+const {$,$$,N,EVENTS,I,S}=OPE;
+$('#evl').innerHTML=EVENTS.map(e=>`<div class="evc rv" id="${e.id}"><img src="${I}${e.img}.jpg" alt=""><div class="bd"><span class="kick">${e.d}</span><h2 style="font-size:42px;margin:10px 0">${e.n}</h2><p style="color:#d8ccbd;line-height:1.6">${e.desc}</p>
+ <div class="bar"><i style="width:${e.sold*100}%"></i></div><small style="color:var(--terra2);font-weight:700;display:block;margin:8px 0 10px">${Math.round(e.sold*100)}% sold${e.sold>.8?' · almost gone':''}</small>
+ ${e.tiers.map((t,i)=>`<div class="tier"><div><b>${t[0]}</b><small>${t[2]}</small></div><div style="display:flex;align-items:center;gap:14px"><b>${N(t[1])}</b><div class="qty"><button data-e="${e.id}" data-t="${i}" data-d="-1">−</button><b id="q-${e.id}-${i}">0</b><button data-e="${e.id}" data-t="${i}" data-d="1">+</button></div></div></div>`).join('')}
+ <button class="btn btn-t" style="margin-top:20px" data-buy="${e.id}">Get tickets</button></div></div>`).join('');OPE.reveal();
+const Q={};$$('.qty button').forEach(b=>b.onclick=()=>{const k=b.dataset.e+'-'+b.dataset.t;Q[k]=Math.max(0,Math.min(10,(Q[k]||0)+ +b.dataset.d));$('#q-'+k).textContent=Q[k];const e=EVENTS.find(x=>x.id===b.dataset.e);const tot=e.tiers.reduce((a,t,i)=>a+(Q[e.id+'-'+i]||0)*t[1],0);$(`[data-buy="${e.id}"]`).textContent=tot?'Get tickets · '+N(tot):'Get tickets'});
+const qr=ref=>{let s='';let h=0;for(const c of ref)h=(h*31+c.charCodeAt(0))>>>0;for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const on=f?((x%6===0||y%6===0||x>13&&(x===14||x===20)||y>13&&(y===14||y===20))||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19)):((h>>((x*7+y*13)%31))&1)^((x*y)%3===0);if(on)s+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg viewBox="-1 -1 23 23" width="150" height="150" style="background:#fff;margin:10px auto;display:block">${s}</svg>`};
+$$('[data-buy]').forEach(b=>b.onclick=()=>{const e=EVENTS.find(x=>x.id===b.dataset.buy);const sel=e.tiers.map((t,i)=>[t,Q[e.id+'-'+i]||0]).filter(x=>x[1]);if(!sel.length)return OPE.toast('Choose how many tickets');const tot=sel.reduce((a,x)=>a+x[0][1]*x[1],0);
+ OPE.pay({title:`${e.n} · ${sel.map(x=>x[1]+'× '+x[0][0]).join(', ')}`,amount:tot,onDone:(ref,me)=>{const L=S.get('tix',[]);L.unshift({ref,ev:e.n,n:sel.reduce((a,x)=>a+x[1],0),tot,name:me.n,at:Date.now()});S.set('tix',L);return `<h3 style="font-family:var(--serif);font-size:26px;color:#111">You’re in, ${me.n.split(' ')[0]}!</h3><p style="color:#555;margin:6px 0">${e.n} · ${e.d}</p>${qr(ref)}<p style="font-size:12.5px;color:#777">Show this at the door · Ref ${ref}<br>(demo code) · also sent to WhatsApp</p>`}})});
+</script>
+</body></html>

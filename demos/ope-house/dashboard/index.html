@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manager Dashboard · Ọpẹ House (demo)</title><meta name="description" content="Demo dashboard."><meta name="theme-color" content="#121010">
+<link rel="manifest" href="/demos/ope-house/manifest.webmanifest"><link rel="icon" href="/demos/ope-house/icon.svg">
+<link rel="stylesheet" href="/demos/ope-house/assets/app.css"><meta name="robots" content="noindex"></head><body data-page="dash">
+<div class="dash"><aside class="side"><a class="logo" href="/demos/ope-house/" style="margin-bottom:26px;font-size:22px"><i></i>Ọpẹ House</a>
+<a class="on" data-p="ov">📊 Overview</a><a data-p="or">🛵 Live orders <span id="oc" style="margin-left:auto;background:var(--terra);font-size:11px;padding:2px 7px;border-radius:99px">0</span></a><a data-p="mn">🍲 Menu &amp; stock</a><a data-p="rs">🪑 Reservations</a><a data-p="bc">📣 WhatsApp broadcast</a><div class="sp" style="height:20px"></div><a href="/demos/ope-house/">← View website</a></aside>
+<main class="dmain"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><small style="color:var(--muted)" id="today"></small><h2 style="font-size:40px" id="greet">Good evening, Dayo.</h2></div><span class="status">Both branches open</span></div>
+<div class="dpane on" id="ov"><div class="kp"><div><small>TODAY’S SALES</small><b id="k1"></b><em>▲ 18% vs last Sat</em></div><div><small>ORDERS</small><b id="k2"></b><em>▲ 11 online</em></div><div><small>TABLES BOOKED</small><b id="k3"></b><em>Friday nearly full</em></div><div><small>AVG DELIVERY</small><b>36 min</b><em>▼ 4 min this week</em></div></div>
+<div class="dg"><div class="panel"><div style="display:flex;justify-content:space-between"><b>Sales · last 14 days</b><small style="color:var(--muted)">online vs in-house</small></div><svg id="chart" viewBox="0 0 600 240" style="width:100%;margin-top:14px"></svg></div>
+<div class="panel"><b>Top sellers this week</b><div id="top" style="margin-top:12px"></div><div style="margin-top:20px;padding:14px;border-radius:12px;background:rgba(212,105,58,.12);font-size:13.5px;line-height:1.5"><b style="color:var(--terra2)">⚠ Low stock</b><br>Croaker: 9 left · Lobster tail: 4 left. Reorder suggested before Friday.</div></div></div></div>
+<div class="dpane" id="or"><p style="color:var(--muted);margin:18px 0">Orders from the website land here instantly. Move one along and the customer’s tracking page updates live.</p><div class="kan" id="kan"></div></div>
+<div class="dpane" id="mn"><div class="panel" style="margin-top:20px"><p style="color:var(--muted);margin-bottom:14px">Run out of croaker? Switch it off and the website shows “sold out” straight away. Change a price and it’s live.</p><table class="t"><thead><tr><th>Dish</th><th>Category</th><th>Price (₦)</th><th>Available</th></tr></thead><tbody id="mt"></tbody></table></div></div>
+<div class="dpane" id="rs"><div class="panel" style="margin-top:20px"><table class="t"><thead><tr><th>Ref</th><th>Guest</th><th>When</th><th>Party</th><th>Table</th><th>Note</th></tr></thead><tbody id="rt"></tbody></table></div></div>
+<div class="dpane" id="bc"><div class="dg" style="margin-top:20px"><div class="panel"><span class="lbl" style="margin-top:0">Audience</span><div class="pills" id="aud"><button class="on" data-n="2840">All customers · 2,840</button><button data-n="612">Lekki · 612</button><button data-n="340">Inactive 30 days · 340</button><button data-n="128">FIRE tier · 128</button></div>
+<span class="lbl">Message</span><textarea class="f" id="bm" rows="5">Hi {name}, Friday is Highlife &amp; Jazz Night at Ọpẹ House. Book your table this week and get a free Zobo Spritz. opehouse.ng/events</textarea>
+<button class="btn btn-t" id="send">Send to <span id="an">2,840</span> customers</button><small style="display:block;color:var(--muted);margin-top:10px">Demo only. Live version uses the WhatsApp Business API (Meta charges per message).</small></div>
+<div class="panel"><b>Preview</b><div style="background:#0b141a;border-radius:14px;padding:18px;margin-top:14px"><div style="background:#005c4b;border-radius:10px;padding:12px;font-size:14px;line-height:1.5;max-width:90%" id="pv"></div></div><div style="margin-top:20px"><b>Last campaign</b><p style="color:var(--muted);font-size:14px;margin-top:6px">“Sunday Brunch” · 2,790 delivered · 61% read · 48 bookings · ₦1.9M revenue</p></div></div></div></div>
+</main></div>
+<script src="/demos/ope-house/assets/app.js"></script>
+<script>
+const {$,$$,N,S,MENU,menu,item}=OPE;{const h=(new Date().getUTCHours()+1)%24;$('#greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Dayo.'}$('#today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+$$('.side a[data-p]').forEach(a=>a.onclick=()=>{$$('.side a').forEach(x=>x.classList.toggle('on',x===a));$$('.dpane').forEach(p=>p.classList.toggle('on',p.id===a.dataset.p))});
+const seed=[{id:'OPE-7K2QD',n:'Chioma (Lekki)',items:'2× Party Jollof, 1× Zobo',tot:43200,st:1},{id:'OPE-P3M8X',n:'Femi (VI)',items:'1× Seafood Platter',tot:41400,st:2},{id:'OPE-Q9WZ1',n:'Office order (Ikoyi)',items:'3× Small Chops, 6× Chapman',tot:77700,st:0},{id:'OPE-2HT6B',n:'Bisi (Ikeja)',items:'1× Egusi & Pounded Yam',tot:19700,st:3}];
+const man=()=>S.get('manual',{});
+const stOf=o=>{const m=man()[o.id];if(m!==undefined)return m;const s=(Date.now()-o.at)/1000;return s<25?0:s<70?1:s<150?2:3};
+const all=()=>[...S.get('orders',[]).map(o=>({id:o.id,n:(o.name||'Guest')+' ('+(o.mode==='delivery'?o.zone:'pickup')+')',items:o.items.map(i=>i.q+'× '+i.n).join(', '),tot:o.tot,st:stOf(o),real:1,at:o.at})),...seed.map(s=>({...s,st:man()[s.id]??s.st}))];
+const COLS=['New','Cooking','On the way','Delivered'];
+function kan(){const A=all();$('#oc').textContent=A.filter(o=>o.st<3).length;$('#kan').innerHTML=COLS.map((c,i)=>`<div class="kcol"><h4>${c}<span>${A.filter(o=>o.st===i).length}</span></h4>${A.filter(o=>o.st===i).map(o=>`<div class="ord ${o.real&&Date.now()-o.at<60000?'new':''}"><b>${o.id}</b>${o.real?' <span style="color:var(--terra2);font-size:11px;font-weight:800">FROM WEBSITE</span>':''}<div style="color:var(--muted);margin:4px 0">${o.n}</div><div>${o.items}</div><div style="margin-top:6px;font-weight:800">${N(o.tot)}</div>${i<3?`<button class="mv" data-id="${o.id}" data-s="${i+1}">Move to ${COLS[i+1]} →</button>`:''}</div>`).join('')}</div>`).join('');
+ $$('.mv').forEach(b=>b.onclick=()=>{const m=man();m[b.dataset.id]=+b.dataset.s;S.set('manual',m);kan();OPE.toast('Customer notified on WhatsApp')});
+ const real=S.get('orders',[]);$('#k1').textContent=N(1842500+real.reduce((a,o)=>a+o.tot,0));$('#k2').textContent=(64+real.length).toString();}
+kan();setInterval(kan,4000);
+$('#k3').textContent=(31+S.get('res',[]).length).toString();
+// chart
+const d=[...Array(14)].map((_,i)=>[900+Math.sin(i*.9)*180+i*45+(i%7>4?520:0),700+Math.cos(i*.7)*120+i*20+(i%7>4?380:0)]);const mx=Math.max(...d.map(x=>x[0]+x[1]));
+const ch=$('#chart');let s='';[0,.25,.5,.75,1].forEach(f=>{const y=210-f*190;s+=`<line x1="40" x2="590" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="0" y="${y+4}" fill="#a3978a" font-size="11">₦${(mx*f/1000).toFixed(1)}M</text>`});
+d.forEach((v,i)=>{const x=48+i*39,h1=v[0]/mx*190,h2=v[1]/mx*190;s+=`<rect x="${x}" y="${210-h1-h2}" width="26" height="${h2}" rx="3" fill="#4f9a72"><animate attributeName="height" from="0" to="${h2}" dur=".8s"/></rect><rect x="${x}" y="${210-h1}" width="26" height="${h1}" rx="3" fill="#d4693a"><title>₦${Math.round(v[0])}k online</title></rect>`;if(i%2===0)s+=`<text x="${x+13}" y="230" text-anchor="middle" fill="#a3978a" font-size="10">${new Date(Date.now()-(13-i)*864e5).getDate()}</text>`});
+s+=`<rect x="420" y="0" width="10" height="10" fill="#d4693a"/><text x="435" y="9" fill="#ddd" font-size="11">Online</text><rect x="495" y="0" width="10" height="10" fill="#4f9a72"/><text x="510" y="9" fill="#ddd" font-size="11">In-house</text>`;ch.innerHTML=s;
+$('#top').innerHTML=[['jollof',142],['platter',96],['egusi',81],['seafood',44],['zobo',210]].map(([id,n])=>`<div class="sumln"><span>${item(id).n}</span><b>${n}</b></div>`).join('');
+// menu manager
+function mt(){const o=S.get('menuov',{soldout:{},price:{}});$('#mt').innerHTML=menu().map(m=>`<tr><td><b>${m.n}</b></td><td style="color:var(--muted)">${m.cat}</td><td><input class="pin" type="number" step="500" value="${m.p}" data-pr="${m.id}"></td><td><label class="sw"><input type="checkbox" ${m.so?'':'checked'} data-av="${m.id}"><i></i></label></td></tr>`).join('');
+ $$('[data-av]').forEach(c=>c.onchange=()=>{const o=S.get('menuov',{soldout:{},price:{}});o.soldout[c.dataset.av]=!c.checked;S.set('menuov',o);OPE.toast(c.checked?'Back on the menu':'Marked sold out on the website')});
+ $$('[data-pr]').forEach(c=>c.onchange=()=>{const o=S.get('menuov',{soldout:{},price:{}});o.price[c.dataset.pr]=+c.value;S.set('menuov',o);OPE.toast('Price updated on the website')})}mt();
+// reservations
+const R=[...S.get('res',[]),{ref:'OPE-4RT7M',name:'Femi A.',when:'Fri 8 Jan 19:30',size:6,table:'M3',br:'VI',occ:'Birthday 🎂'},{ref:'OPE-J8S2C',name:'Tolu B.',when:'Sat 9 Jan 20:30',size:2,table:'W1',br:'Lekki',occ:'Anniversary'},{ref:'OPE-Z5K1P',name:'Access Corp',when:'Thu 14 Jan 13:30',size:10,table:'VIP',br:'VI',occ:'Business'}];
+$('#rt').innerHTML=R.map(r=>`<tr><td>${r.ref}</td><td>${r.name}</td><td>${r.when} · ${r.br}</td><td>${r.size}</td><td>${r.table}</td><td>${r.occ}</td></tr>`).join('');
+// broadcast
+const pv=()=>$('#pv').textContent=$('#bm').value.replace('{name}','Chioma');$('#bm').oninput=pv;pv();
+$$('#aud button').forEach(b=>b.onclick=()=>{$$('#aud button').forEach(x=>x.classList.toggle('on',x===b));$('#an').textContent=(+b.dataset.n).toLocaleString()});
+$('#send').onclick=()=>{const b=$('#send');b.disabled=true;let n=0;const t=+$('#an').textContent.replace(/,/g,'');const iv=setInterval(()=>{n=Math.min(t,n+Math.ceil(t/25));b.textContent=`Sending… ${n.toLocaleString()} / ${t.toLocaleString()}`;if(n>=t){clearInterval(iv);b.textContent='✓ Sent (demo)';OPE.toast('Broadcast sent · demo only, nothing was delivered')}},60)};
+</script>
+</body></html>
